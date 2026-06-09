@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestor de notas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Gestor de notas</h1>
+
+    <section class="editor">
+      <form id="note-form">
+        <div class="row">
+          <label for="title">Título</label>
+          <input id="title" name="title" type="text" placeholder="Escribe un título" required />
+        </div>
+
+        <div class="row">
+          <label for="content">Contenido</label>
+          <textarea id="content" name="content" rows="4" placeholder="Escribe tu nota..." required></textarea>
+        </div>
+
+        <div class="row split">
+          <div>
+            <label for="color">Color</label>
+            <input id="color" name="color" type="color" value="#ffd166" />
+          </div>
+
+          <div>
+            <label for="time">Hora</label>
+            <input id="time" name="time" type="time" />
+          </div>
+        </div>
+
+        <input type="hidden" id="note-id" />
+
+        <div class="row actions">
+          <button type="submit" id="save-btn">Guardar nota</button>
+          <button type="button" id="clear-btn">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="notes">
+      <div class="notes-header">
+        <h2>Notas</h2>
+
+        <div class="tools">
+          <input id="search" type="search" placeholder="Buscar por título o contenido" />
+          <select id="filter-color">
+            <option value="">Filtrar por color</option>
+            <option value="#ffd166">Amarillo</option>
+            <option value="#ef476f">Rojo</option>
+            <option value="#06d6a0">Verde</option>
+            <option value="#118ab2">Azul</option>
+          </select>
+          <input id="filter-time" type="time" />
+          <button id="export-btn" type="button">Exportar JSON</button>
+          <label class="import-label">
+            Importar
+            <input id="import-file" type="file" accept="application/json" style="display:none" />
+          </label>
+        </div>
+      </div>
+
+      <div id="notes-list" class="notes-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+:root{
+  --bg: #f7f7fb;
+  --card-bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  padding:24px;
+}
+
+.container{
+  max-width:900px;
+  margin:0 auto;
+}
+
+h1{margin-top:0}
+.editor{
+  background:var(--card-bg);
+  padding:16px;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(16,24,40,0.06);
+}
+.row{margin-bottom:12px}
+.row label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.row input[type="text"], .row textarea, .row input[type="time"]{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #e6e6f0;
+  border-radius:8px;
+  font-size:14px;
+}
+.row.split{display:flex;gap:12px}
+.row.split > div{flex:1}
+.actions{display:flex;gap:8px}
+.actions button{padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+#save-btn{background:#2563eb;color:white}
+#clear-btn{background:#e5e7eb}
+
+.notes{margin-top:20px}
+.notes-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+.note-card{
+  padding:12px;
+  border-radius:8px;
+  background:var(--card-bg);
+  box-shadow:0 4px 12px rgba(16,24,40,0.04);
+  position:relative;
+  overflow:hidden;
+}
+.note-card .meta{display:flex;justify-content:space-between;align-items:center}
+.note-card h3{margin:0 0 8px 0}
+.note-card p{margin:0 0 10px 0;color:var(--muted)}
+.note-card .controls{display:flex;gap:6px}
+.control-btn{border:0;padding:6px 8px;border-radius:6px;cursor:pointer;background:rgba(0,0,0,0.06)}
+.small{font-size:12px;color:var(--muted)}
+.color-pill{width:36px;height:8px;border-radius:6px}
+
+.notes-header{display:flex;justify-content:space-between;align-items:center}
+.tools{display:flex;gap:8px;align-items:center}
+.tools input[type="search"], .tools select, .tools input[type="time"]{padding:8px;border-radius:8px;border:1px solid #e6e6f0}
+.tools button, .import-label{background:#e5e7eb;padding:8px 10px;border-radius:8px;cursor:pointer;border:0}
+.import-label input{display:none}
+
+.note-card.reminder{box-shadow:0 6px 20px rgba(34,197,94,0.15);transform:scale(1.01)}
+.note-time-alert{color:#dc2626;font-weight:600}
